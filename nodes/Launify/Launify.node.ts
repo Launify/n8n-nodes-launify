@@ -26,8 +26,7 @@ export class Launify implements INodeType {
 			headers: {
 				Accept: 'application/json',
 				'Content-Type': 'application/json',
-				'Referer': '={{$credentials.referer}}',
-				'Origin': '={{$credentials.referer}}',
+				'Referer': '={{ ((url) => { url = url.includes("://") ? url : "https://" + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
 			},
 		},
 		properties: [
@@ -90,8 +89,8 @@ export class Launify implements INodeType {
 									apiKey: '={{$credentials.apiKey}}',
 								},
 								headers: {
-									'Referer': '={{ (($credentials.referer.includes("://") ? "" : (($credentials.referer.includes("localhost") || $credentials.referer.includes("127.0.0.1")) ? "http://" : "https://")) + $credentials.referer).replace(/\/$/, "") }}',
-									'Origin': '={{ (($credentials.referer.includes("://") ? "" : (($credentials.referer.includes("localhost") || $credentials.referer.includes("127.0.0.1")) ? "http://" : "https://")) + $credentials.referer).replace(/\/$/, "") }}',
+									'Referer': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
+									'Origin': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
 								},
 							},
 						},
@@ -110,8 +109,8 @@ export class Launify implements INodeType {
 									apiKey: '={{$credentials.apiKey}}',
 								},
 								headers: {
-									'Referer': '={{ (($credentials.referer.includes("://") ? "" : (($credentials.referer.includes("localhost") || $credentials.referer.includes("127.0.0.1")) ? "http://" : "https://")) + $credentials.referer).replace(/\/$/, "") }}',
-									'Origin': '={{ (($credentials.referer.includes("://") ? "" : (($credentials.referer.includes("localhost") || $credentials.referer.includes("127.0.0.1")) ? "http://" : "https://")) + $credentials.referer).replace(/\/$/, "") }}',
+									'Referer': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
+									'Origin': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
 								},
 							},
 						},
@@ -150,8 +149,8 @@ export class Launify implements INodeType {
 									apiKey: '={{$credentials.apiKey}}',
 								},
 								headers: {
-									'Referer': '={{ (($credentials.referer.includes("://") ? "" : (($credentials.referer.includes("localhost") || $credentials.referer.includes("127.0.0.1")) ? "http://" : "https://")) + $credentials.referer).replace(/\/$/, "") }}',
-									'Origin': '={{ (($credentials.referer.includes("://") ? "" : (($credentials.referer.includes("localhost") || $credentials.referer.includes("127.0.0.1")) ? "http://" : "https://")) + $credentials.referer).replace(/\/$/, "") }}',
+									'Referer': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
+									'Origin': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
 								},
 							},
 						},
@@ -190,8 +189,8 @@ export class Launify implements INodeType {
 									apiKey: '={{$credentials.apiKey}}',
 								},
 								headers: {
-									'Referer': '={{ (($credentials.referer.includes("://") ? "" : (($credentials.referer.includes("localhost") || $credentials.referer.includes("127.0.0.1")) ? "http://" : "https://")) + $credentials.referer).replace(/\/$/, "") }}',
-									'Origin': '={{ (($credentials.referer.includes("://") ? "" : (($credentials.referer.includes("localhost") || $credentials.referer.includes("127.0.0.1")) ? "http://" : "https://")) + $credentials.referer).replace(/\/$/, "") }}',
+									'Referer': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
+									'Origin': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
 								},
 							},
 						},
@@ -230,8 +229,8 @@ export class Launify implements INodeType {
 									apiKey: '={{$credentials.apiKey}}',
 								},
 								headers: {
-									'Referer': '={{ (($credentials.referer.includes("://") ? "" : (($credentials.referer.includes("localhost") || $credentials.referer.includes("127.0.0.1")) ? "http://" : "https://")) + $credentials.referer).replace(/\/$/, "") }}',
-									'Origin': '={{ (($credentials.referer.includes("://") ? "" : (($credentials.referer.includes("localhost") || $credentials.referer.includes("127.0.0.1")) ? "http://" : "https://")) + $credentials.referer).replace(/\/$/, "") }}',
+									'Referer': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
+									'Origin': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
 								},
 							},
 						},
