@@ -21,12 +21,10 @@ export class Launify implements INodeType {
 			},
 		],
 		requestDefaults: {
-			// Base URL will be overridden per operation
-			baseURL: 'https://launify.com', 
+			baseURL: 'https://addresses.service.launify.com',
 			headers: {
 				Accept: 'application/json',
 				'Content-Type': 'application/json',
-				'Referer': '={{ ((url) => { url = url.includes("://") ? url : "https://" + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
 			},
 		},
 		properties: [
@@ -85,13 +83,6 @@ export class Launify implements INodeType {
 								method: 'GET',
 								baseURL: 'https://addresses.service.launify.com',
 								url: '/address_whisper',
-								qs: {
-									apiKey: '={{$credentials.apiKey}}',
-								},
-								headers: {
-									'Referer': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
-									'Origin': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
-								},
 							},
 						},
 					},
@@ -99,19 +90,12 @@ export class Launify implements INodeType {
 						name: 'Geocode',
 						value: 'geocode',
 						action: 'Geocode coordinates',
-						description: 'Get address from coordinates',
+						description: 'Get the nearest addresses to coordinates',
 						routing: {
 							request: {
 								method: 'GET',
 								baseURL: 'https://addresses.service.launify.com',
-								url: '/geocode',
-								qs: {
-									apiKey: '={{$credentials.apiKey}}',
-								},
-								headers: {
-									'Referer': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
-									'Origin': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
-								},
+								url: '/address_whisper/geocode',
 							},
 						},
 					},
@@ -145,13 +129,6 @@ export class Launify implements INodeType {
 								method: 'GET',
 								baseURL: 'https://telephones.service.launify.com',
 								url: '/api/validate/phone',
-								qs: {
-									apiKey: '={{$credentials.apiKey}}',
-								},
-								headers: {
-									'Referer': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
-									'Origin': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
-								},
 							},
 						},
 					},
@@ -185,13 +162,6 @@ export class Launify implements INodeType {
 								method: 'GET',
 								baseURL: 'https://emails.service.launify.com',
 								url: '/api/validate/email',
-								qs: {
-									apiKey: '={{$credentials.apiKey}}',
-								},
-								headers: {
-									'Referer': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
-									'Origin': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
-								},
 							},
 						},
 					},
@@ -219,19 +189,12 @@ export class Launify implements INodeType {
 						name: 'Search',
 						value: 'search',
 						action: 'Search company',
-						description: 'Search for companies by Name, ICO, or DIC',
+						description: 'Search official business registers by name, identification number or VAT number',
 						routing: {
 							request: {
 								method: 'GET',
-								baseURL: 'https://companies-os.launify.com',
+								baseURL: 'https://companies.service.launify.com',
 								url: '/autocomplete',
-								qs: {
-									apiKey: '={{$credentials.apiKey}}',
-								},
-								headers: {
-									'Referer': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
-									'Origin': '={{ ((url) => { url = url.includes("://") ? url : (url.includes("localhost") || url.includes("127.0.0.1") ? "http://" : "https://") + url; return url.endsWith("/") ? url.slice(0, -1) : url; })($credentials.referer) }}',
-								},
 							},
 						},
 					},
@@ -278,7 +241,7 @@ export class Launify implements INodeType {
 				routing: {
 					request: {
 						qs: {
-							country: '={{$value}}',
+							country: '={{$value.trim().toUpperCase()}}',
 						},
 					},
 				},
@@ -362,7 +325,29 @@ export class Launify implements INodeType {
 				routing: {
 					request: {
 						qs: {
-							country: '={{$value}}',
+							country: '={{$value.trim().toUpperCase()}}',
+						},
+					},
+				},
+			},
+
+			{
+				displayName: 'Country',
+				name: 'country',
+				type: 'string',
+				default: 'cz',
+				required: true,
+				displayOptions: {
+					show: {
+						resource: ['address'],
+						operation: ['geocode'],
+					},
+				},
+				description: 'ISO 3166-1 alpha-2 country code (e.g. cz)',
+				routing: {
+					request: {
+						qs: {
+							country: '={{$value.trim().toUpperCase()}}',
 						},
 					},
 				},
@@ -407,7 +392,7 @@ export class Launify implements INodeType {
 				routing: {
 					request: {
 						qs: {
-							country: '={{$value}}',
+							country: '={{$value.trim().toUpperCase()}}',
 						},
 					},
 				},
@@ -452,7 +437,7 @@ export class Launify implements INodeType {
 				routing: {
 					request: {
 						qs: {
-							country: '={{$value}}',
+							country: '={{$value.trim().toUpperCase()}}',
 						},
 					},
 				},
@@ -549,11 +534,11 @@ export class Launify implements INodeType {
 						operation: ['search'],
 					},
 				},
-				description: 'ISO 3166-1 alpha-2 country code',
+				description: 'ISO 3166-1 alpha-2 country code. Supported: CZ, SK, FR, EE, LV, FI, NO, SI.',
 				routing: {
 					request: {
 						qs: {
-							country: '={{$value}}',
+							country: '={{$value.trim().toUpperCase()}}',
 						},
 					},
 				},

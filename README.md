@@ -10,27 +10,29 @@ You need to have n8n installed.
 
 ## Installation
 
-### Community Nodes (Recommended)
+In n8n open **Settings > Community nodes**, choose **Install** and enter:
 
-You can install this node directly from the n8n community nodes panel (once published).
-
-### Manual Installation
-
-To install this node manually:
-
-1.  Go to your n8n root directory (usually `~/.n8n`).
-2.  Create a directory `custom` if it doesn't exist.
-3.  Run `npm link n8n-nodes-launify` inside the `custom` directory (assuming you have built and linked this package locally).
+```
+@launify/n8n-nodes-launify
+```
 
 ## Usage
 
-1.  **Authentication**: You need a Launify API Key. You can get one at [Launify.com](https://launify.com).
-    - Note: You must also specify the **Referer Domain** that is whitelisted for your API Key in the credentials setup.
+1.  **Credentials**: Create a *Launify API* credential with your API key from [Launify.com](https://launify.com) and the **Referer Domain**, which is the domain of your Launify project. The key only works together with this domain. n8n checks both when you save the credential.
 2.  **Resources**:
-    - **Address**: Autocomplete and Geocode addresses.
+    - **Address**: Autocomplete addresses and find the nearest addresses to coordinates.
     - **Phone**: Validate phone numbers.
     - **Email**: Validate email addresses.
-    - **Company**: Search for companies (CZ only).
+    - **Company**: Search for companies by name, identification number or VAT number. Covers 8 countries with data from official business registers: Czechia, Slovakia, France, Estonia, Latvia, Finland, Norway and Slovenia.
+
+When a search finds nothing, the node returns no items. Turn on **Always Output Data** in the node settings if the workflow should continue anyway.
+
+## Development
+
+```
+npm install
+npm run build
+```
 
 ## Support
 

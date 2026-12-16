@@ -1,5 +1,5 @@
 {
-	"node": "n8n-nodes-launify.Launify",
+	"node": "@launify/n8n-nodes-launify.launify",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": [
