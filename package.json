@@ -1,7 +1,7 @@
 {
   "name": "@launify/n8n-nodes-launify",
-  "version": "0.1.8",
-  "description": "n8n node for Launify: address autocomplete, phone and email validation, and company search in 8 countries with data from official business registers",
+  "version": "0.1.9",
+  "description": "n8n node for Launify: address search, phone and email validation, and company search in 8 countries with data from official business registers",
   "keywords": [
     "n8n-community-node-package",
     "launify",

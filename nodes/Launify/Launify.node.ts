@@ -7,7 +7,7 @@ export class Launify implements INodeType {
 		icon: 'file:launify.svg',
 		group: ['transform'],
 		version: 1,
-		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
+		subtitle: '={{({ autocomplete: "search", geocode: "search by coordinates" }[$parameter["operation"]] || $parameter["operation"]) + ": " + $parameter["resource"]}}',
 		description: 'Consume Launify API services',
 		defaults: {
 			name: 'Launify',
@@ -74,10 +74,10 @@ export class Launify implements INodeType {
 				},
 				options: [
 					{
-						name: 'Autocomplete',
+						name: 'Search',
 						value: 'autocomplete',
-						action: 'Autocomplete address',
-						description: 'Get address suggestions',
+						action: 'Search address',
+						description: 'Search for addresses by full or partial text',
 						routing: {
 							request: {
 								method: 'GET',
@@ -87,9 +87,9 @@ export class Launify implements INodeType {
 						},
 					},
 					{
-						name: 'Geocode',
+						name: 'Search by Coordinates',
 						value: 'geocode',
-						action: 'Geocode coordinates',
+						action: 'Search address by coordinates',
 						description: 'Get the nearest addresses to coordinates',
 						routing: {
 							request: {
@@ -217,7 +217,7 @@ export class Launify implements INodeType {
 						operation: ['autocomplete'],
 					},
 				},
-				description: 'Partial address to search for',
+				description: 'Full or partial address to search for',
 				routing: {
 					request: {
 						qs: {

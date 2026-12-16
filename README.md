@@ -2,7 +2,7 @@
 
 This is an n8n community node for [Launify.com](https://launify.com).
 
-Launify provides autocomplete and validation services for addresses, phone numbers, emails, and companies.
+Launify provides address and company search and validation of phone numbers and emails.
 
 ## Prerequisites
 
@@ -20,7 +20,7 @@ In n8n open **Settings > Community nodes**, choose **Install** and enter:
 
 1.  **Credentials**: Create a *Launify API* credential with your API key from [Launify.com](https://launify.com) and the **Referer Domain**, which is the domain of your Launify project. The key only works together with this domain. n8n checks both when you save the credential.
 2.  **Resources**:
-    - **Address**: Autocomplete addresses and find the nearest addresses to coordinates.
+    - **Address**: Search for addresses by text or find the nearest addresses to coordinates.
     - **Phone**: Validate phone numbers.
     - **Email**: Validate email addresses.
     - **Company**: Search for companies by name, identification number or VAT number. Covers 8 countries with data from official business registers: Czechia, Slovakia, France, Estonia, Latvia, Finland, Norway and Slovenia.
